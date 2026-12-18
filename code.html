@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מאגר כרטיסי ברכה ורקעים להורדה בחינם</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --text: #2c2825;
+      --muted: #6e655e;
+      --accent: #b5654d;
+      --accent-hover: #964e39;
+      --border: #e8e2db;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 60px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    header p { color: var(--muted); font-size: 1rem; }
+
+    .promo-banner {
+      background: #fff3ee;
+      border: 1px solid #f0d2c7;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin: 0 auto 24px;
+      max-width: 780px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+    .promo-banner a {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .promo-banner a:hover { background: var(--accent-hover); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .search-box {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      min-width: 220px;
+      background: var(--card);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .thumb-wrap {
+      aspect-ratio: 1 / 1;
+      background: #f1ede8;
+      overflow: hidden;
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+    .card-title { font-size: 0.88rem; color: var(--muted); word-break: break-word; }
+    .download-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .download-btn:hover { background: var(--accent-hover); }
+    .status { text-align: center; color: var(--muted); padding: 40px 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>מאגר כרטיסי ברכה ורקעים להורדה</h1>
+      <p>בחרי קטגוריה והורידי בקליק אחד – הכל בחינם ומתעדכן אוטומטית</p>
+    </header>
+
+    <div class="promo-banner">
+      <span>אהבת את העיצובים? אפשר להדפיס ולהתאים אישית על מתנות, מפיות בד, פאוץ'ים, פדים לעכבר וסינרים.</span>
+      <a href="https://www.etsy.com" target="_blank" rel="noopener">לחנות המתנות המותאמות</a>
+    </div>
+
+    <div class="controls">
+      <div class="tabs" id="tabs"></div>
+      <input type="search" id="search" class="search-box" placeholder="חיפוש לפי שם קובץ..." />
+    </div>
+
+    <div id="status" class="status">טוען את הגלריה מ-GitHub...</div>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script>
+    const GITHUB_USER = 'lifeUP1111';
+    const GITHUB_REPO = 'greeting-cards';
+    const BRANCH = 'main';
+
+    const CATEGORY_LABELS = {
+      'all': 'הכל',
+      'root': 'מאגר ראשי',
+      'inbox': 'כל הברכות (Inbox)',
+      'rosh-hashanah': 'ראש השנה',
+      'purim': 'פורים',
+      'chalaka': 'חלאקה'
+    };
+
+    const IMAGE_EXTS = /\.(jpg|jpeg|png|webp|gif)$/i;
+    let allItems = [];
+    let activeCategory = 'all';
+
+    async function fetchJson(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function loadGallery() {
+      const statusEl = document.getElementById('status');
+      try {
+        const rootUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents?ref=${BRANCH}`;
+        const rootItems = await fetchJson(rootUrl);
+
+        const rootFiles = rootItems
+          .filter(item => item.type === 'file' && IMAGE_EXTS.test(item.name))
+          .map(f => ({ name: f.name, category: 'root', url: f.download_url }));
+
+        const folders = rootItems.filter(item => item.type === 'dir');
+        const folderFiles = (
+          await Promise.all(
+            folders.map(async folder => {
+              const files = await fetchJson(folder.url);
+              return files
+                .filter(f => f.type === 'file' && IMAGE_EXTS.test(f.name))
+                .map(f => ({ name: f.name, category: folder.name, url: f.download_url }));
+            })
+          )
+        ).flat();
+
+        allItems = [...rootFiles, ...folderFiles];
+        const availableCats = [
+          ...(rootFiles.length ? ['root'] : []),
+          ...folders.map(f => f.name)
+        ];
+
+        renderTabs(availableCats);
+        renderGrid();
+      } catch (err) {
+        statusEl.textContent = 'לא הצלחנו לטעון את התמונות כרגע. ודאי שהמאגר ציבורי.';
+        console.error(err);
+      }
+    }
+
+    function renderTabs(categoriesList) {
+      const tabsEl = document.getElementById('tabs');
+      const categories = ['all', ...categoriesList];
+      tabsEl.innerHTML = '';
+
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (cat === activeCategory ? ' active' : '');
+        btn.textContent = CATEGORY_LABELS[cat] || cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderGrid();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    async function downloadFile(url, filename, btn) {
+      const originalText = btn.textContent;
+      btn.textContent = 'מוריד...';
+      btn.disabled = true;
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      } catch (e) {
+        window.open(url, '_blank');
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    function renderGrid() {
+      const gridEl = document.getElementById('grid');
+      const statusEl = document.getElementById('status');
+      const query = document.getElementById('search').value.trim().toLowerCase();
+
+      const filtered = allItems.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchSearch = !query || item.name.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      gridEl.innerHTML = '';
+      if (!filtered.length) {
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'לא נמצאו תמונות תואמות.';
+        return;
+      }
+
+      statusEl.style.display = 'none';
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'thumb-wrap';
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.name;
+        img.loading = 'lazy';
+        thumbWrap.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const title = document.createElement('div');
+        title.className = 'card-title';
+        title.textContent = item.name.replace(IMAGE_EXTS, '');
+
+        const btn = document.createElement('button');
+        btn.className = 'download-btn';
+        btn.textContent = 'הורדה בחינם';
+        btn.onclick = () => downloadFile(item.url, item.name, btn);
+
+        body.appendChild(title);
+        body.appendChild(btn);
+        card.appendChild(thumbWrap);
+        card.appendChild(body);
+        gridEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('search').addEventListener('input', renderGrid);
+    loadGallery();
+  </script>
+</body>
+</html>
