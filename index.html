@@ -1,298 +1,307 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Greeting Cards & Backgrounds Gallery</title>
+  <title>Greeting Cards &amp; Backgrounds Gallery</title>
   <style>
     :root {
-      --bg: #faf8f5;
-      --card: #ffffff;
-      --text: #2c2825;
-      --muted: #6e655e;
-      --accent: #b5654d;
-      --accent-hover: #964e39;
-      --border: #e8e2db;
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #221d1a;
+      --muted: #6e6259;
+      --border: #e5dcd2;
+      --accent: #a65432;
+      --accent-hover: #8a4224;
+      --banner-bg: #fdf1ea;
+      --banner-border: #efc9b5;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 28px 18px 56px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 60px;
+      direction: ltr;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 24px; }
-    header h1 { font-size: 1.9rem; margin-bottom: 8px; }
-    header p { color: var(--muted); font-size: 1rem; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
 
     .promo-banner {
-      background: #fff3ee;
-      border: 1px solid #f0d2c7;
+      max-width: 920px;
+      margin: 0 auto 22px;
+      padding: 14px 18px;
+      background: var(--banner-bg);
+      border: 1px solid var(--banner-border);
       border-radius: 12px;
-      padding: 12px 18px;
-      margin: 0 auto 24px;
-      max-width: 780px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text);
+      text-align: left;
     }
+
     .promo-banner a {
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 8px;
+      color: var(--accent-hover);
+      text-decoration: underline;
       font-weight: 600;
+      background: none;
+      padding: 0;
+      border-radius: 0;
     }
-    .promo-banner a:hover { background: var(--accent-hover); }
+
+    .promo-banner a:hover {
+      color: var(--text);
+    }
 
     .controls {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       justify-content: center;
-      align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-    .tab-btn {
-      background: var(--card);
+
+    .search-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 16px;
       border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.92rem;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--accent);
-      color: #fff;
+
+    .search-box:focus {
       border-color: var(--accent);
     }
-    .search-box {
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.92rem;
-      min-width: 220px;
-      background: var(--card);
+
+    .status {
+      text-align: center;
+      color: var(--muted);
+      margin: 24px 0;
+      font-size: 0.98rem;
     }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 18px;
     }
+
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
-    .thumb-wrap {
-      aspect-ratio: 1 / 1;
-      background: #f1ede8;
-      overflow: hidden;
-    }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
-    .card-title { font-size: 0.88rem; color: var(--muted); word-break: break-word; }
-    .download-btn {
+
+    .card img {
       width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #f2ece5;
     }
-    .download-btn:hover { background: var(--accent-hover); }
-    .status { text-align: center; color: var(--muted); padding: 40px 16px; }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filename {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--accent-hover);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Greeting Cards & Backgrounds Gallery</h1>
-      <p>AI-generated designs, mostly shared on the Prog forum.</p>
+      <h1>Greeting Cards &amp; Backgrounds Gallery</h1>
+      <p class="subtitle">AI-generated designs, mostly shared on the Prog forum.</p>
     </header>
 
-<div class="promo-banner" dir="ltr">
-  <span>
-    This gallery gathers AI-generated designs (mostly shared on the Prog forum) in one place for easy download.
-    Please verify usage rights before any commercial use — full responsibility lies with the user.
-    Rights holders requesting removal can
-    <a href="https://github.com/lifeUP1111/greeting-cards/issues" target="_blank" rel="noopener">request takedown here</a>
-  </span>
-</div>
-    <div id="status" class="status">טוען את הגלריה מ-GitHub...</div>
+    <div class="promo-banner" dir="ltr">
+      <span>
+        This gallery gathers AI-generated designs (mostly shared on the Prog forum) in one place for easy download.
+        Please verify usage rights before any commercial use &mdash; full responsibility lies with the user.
+        Rights holders requesting removal can
+        <a href="https://github.com/lifeUP1111/greeting-cards/issues" target="_blank" rel="noopener">request takedown here</a>.
+      </span>
+    </div>
+
+    <div class="controls" dir="ltr">
+      <input
+        type="search"
+        id="search"
+        class="search-box"
+        placeholder="Search by filename..."
+        aria-label="Search by filename"
+      />
+    </div>
+
+    <div id="status" class="status">Loading gallery from GitHub...</div>
     <div id="grid" class="grid"></div>
   </div>
 
   <script>
-    const GITHUB_USER = 'lifeUP1111';
-    const GITHUB_REPO = 'greeting-cards';
-    const BRANCH = 'main';
+    const OWNER = "lifeUP1111";
+    const REPO = "greeting-cards";
+    const BRANCH = "main";
+    const FOLDERS = ["", "inbox", "cards", "backgrounds"];
+    const IMAGE_EXTENSIONS = /\.(png|jpe?g|webp|gif)$/i;
 
-    const CATEGORY_LABELS = {
-      'all': 'הכל',
-      'root': 'מאגר ראשי',
-      'inbox': 'כל הברכות (Inbox)',
-      'rosh-hashanah': 'ראש השנה',
-      'purim': 'פורים',
-      'chalaka': 'חלאקה'
-    };
+    const statusEl = document.getElementById("status");
+    const gridEl = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
 
-    const IMAGE_EXTS = /\.(jpg|jpeg|png|webp|gif)$/i;
     let allItems = [];
-    let activeCategory = 'all';
 
-    async function fetchJson(url) {
+    async function fetchFolder(folder) {
+      const cleanPath = folder ? `${encodeURIComponent(folder)}` : "";
+      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${cleanPath}?ref=${BRANCH}`;
       const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }
-
-    async function loadGallery() {
-      const statusEl = document.getElementById('status');
-      try {
-        const rootUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents?ref=${BRANCH}`;
-        const rootItems = await fetchJson(rootUrl);
-
-        const rootFiles = rootItems
-          .filter(item => item.type === 'file' && IMAGE_EXTS.test(item.name))
-          .map(f => ({ name: f.name, category: 'root', url: f.download_url }));
-
-        const folders = rootItems.filter(item => item.type === 'dir');
-        const folderFiles = (
-          await Promise.all(
-            folders.map(async folder => {
-              const files = await fetchJson(folder.url);
-              return files
-                .filter(f => f.type === 'file' && IMAGE_EXTS.test(f.name))
-                .map(f => ({ name: f.name, category: folder.name, url: f.download_url }));
-            })
-          )
-        ).flat();
-
-        allItems = [...rootFiles, ...folderFiles];
-        const availableCats = [
-          ...(rootFiles.length ? ['root'] : []),
-          ...folders.map(f => f.name)
-        ];
-
-        renderTabs(availableCats);
-        renderGrid();
-      } catch (err) {
-        statusEl.textContent = 'לא הצלחנו לטעון את התמונות כרגע. ודאי שהמאגר ציבורי.';
-        console.error(err);
+      if (res.status === 404) return [];
+      if (res.status === 403) {
+        throw new Error("GitHub API rate limit reached. Please try again in a few minutes.");
       }
-    }
-
-    function renderTabs(categoriesList) {
-      const tabsEl = document.getElementById('tabs');
-      const categories = ['all', ...categoriesList];
-      tabsEl.innerHTML = '';
-
-      categories.forEach(cat => {
-        const btn = document.createElement('button');
-        btn.className = 'tab-btn' + (cat === activeCategory ? ' active' : '');
-        btn.textContent = CATEGORY_LABELS[cat] || cat;
-        btn.onclick = () => {
-          activeCategory = cat;
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderGrid();
-        };
-        tabsEl.appendChild(btn);
-      });
-    }
-
-    async function downloadFile(url, filename, btn) {
-      const originalText = btn.textContent;
-      btn.textContent = 'מוריד...';
-      btn.disabled = true;
-      try {
-        const res = await fetch(url);
-        const blob = await res.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(blobUrl);
-      } catch (e) {
-        window.open(url, '_blank');
-      } finally {
-        btn.textContent = originalText;
-        btn.disabled = false;
+      if (!res.ok) {
+        throw new Error(`Failed to load files (HTTP ${res.status}).`);
       }
+      const data = await res.json();
+      if (!Array.isArray(data)) return [];
+      return data.filter((entry) => entry.type === "file" && IMAGE_EXTENSIONS.test(entry.name));
     }
 
-    function renderGrid() {
-      const gridEl = document.getElementById('grid');
-      const statusEl = document.getElementById('status');
-      const query = document.getElementById('search').value.trim().toLowerCase();
+    function renderItems(items) {
+      if (!gridEl) return;
+      gridEl.innerHTML = "";
 
-      const filtered = allItems.filter(item => {
-        const matchCat = activeCategory === 'all' || item.category === activeCategory;
-        const matchSearch = !query || item.name.toLowerCase().includes(query);
-        return matchCat && matchSearch;
-      });
-
-      gridEl.innerHTML = '';
-      if (!filtered.length) {
-        statusEl.style.display = 'block';
-        statusEl.textContent = 'לא נמצאו תמונות תואמות.';
+      if (!items.length) {
+        if (statusEl) statusEl.textContent = "No matching designs found.";
         return;
       }
 
-      statusEl.style.display = 'none';
-      filtered.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'card';
+      if (statusEl) {
+        statusEl.textContent = `${items.length} designs available`;
+      }
 
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'thumb-wrap';
-        const img = document.createElement('img');
-        img.src = item.url;
+      const fragment = document.createDocumentFragment();
+
+      for (const item of items) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = item.download_url;
         img.alt = item.name;
-        img.loading = 'lazy';
-        thumbWrap.appendChild(img);
+        img.loading = "lazy";
 
-        const body = document.createElement('div');
-        body.className = 'card-body';
+        const body = document.createElement("div");
+        body.className = "card-body";
 
-        const title = document.createElement('div');
-        title.className = 'card-title';
-        title.textContent = item.name.replace(IMAGE_EXTS, '');
+        const name = document.createElement("div");
+        name.className = "filename";
+        name.textContent = item.name;
 
-        const btn = document.createElement('button');
-        btn.className = 'download-btn';
-        btn.textContent = 'הורדה בחינם';
-        btn.onclick = () => downloadFile(item.url, item.name, btn);
+        const link = document.createElement("a");
+        link.className = "download-btn";
+        link.href = item.download_url;
+        link.download = item.name;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Free Download";
 
-        body.appendChild(title);
-        body.appendChild(btn);
-        card.appendChild(thumbWrap);
-        card.appendChild(body);
-        gridEl.appendChild(card);
+        body.append(name, link);
+        card.append(img, body);
+        fragment.appendChild(card);
+      }
+
+      gridEl.appendChild(fragment);
+    }
+
+    async function initGallery() {
+      try {
+        const results = await Promise.all(FOLDERS.map((folder) => fetchFolder(folder)));
+        const seen = new Set();
+        allItems = results
+          .flat()
+          .filter((item) => {
+            if (seen.has(item.path)) return false;
+            seen.add(item.path);
+            return true;
+          });
+
+        renderItems(allItems);
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = err instanceof Error ? err.message : "Unable to load gallery.";
+        }
+      }
+    }
+
+    if (searchEl) {
+      searchEl.addEventListener("input", () => {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = q
+          ? allItems.filter((item) => item.name.toLowerCase().includes(q))
+          : allItems;
+        renderItems(filtered);
       });
     }
 
-    document.getElementById('search').addEventListener('input', renderGrid);
-    loadGallery();
+    initGallery();
   </script>
 </body>
 </html>
